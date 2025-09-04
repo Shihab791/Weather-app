@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-900">
+
+  <!-- Weather Card -->
+  <div class="card w-[450px] bg-gradient-to-b from-teal-400 to-blue-500 shadow-2xl text-white p-6 rounded-2xl">
+    
+    <!-- Search Bar -->
+    <div class="flex items-center gap-2">
+      <input id="search" type="text" placeholder="Search city" class="input input-bordered w-full text-white" />
+      <button id="search-btn" class="btn btn-circle bg-white text-black border-none">
+        <img src="images/search.png">
+      </button>
+    </div>
+
+    <!-- Weather Icon -->
+    <div class="flex justify-center mt-6">
+      <span class="text-6xl"> <img id="weather-icon" src="images/clear.png"></span>
+    </div>
+
+    <!-- Temperature -->
+    <h2 id="temp" class="text-5xl font-bold text-center mt-4">22°C</h2>
+
+    <!-- City Name -->
+    <p id="city-name" class="text-xl text-center mt-2">Bengaluru</p> 
+
+    <!-- Humidity & Wind -->
+    <div class="flex justify-around mt-6">
+      <div class="flex items-center gap-3">
+        <img src="images/humidity.png" class="w-10 h-10">
+        <span id="humidity" class="font-bold">53%</span>
+        <span class="text-sm">Humidity</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <img src="images/wind.png">
+        <span id="wind-speed" class="font-bold">5.66 km/h</span>
+        <span class="text-sm">Wind Speed</span>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    const apiKey="e7d10077d3f0356c1b00a3b96b0b3cf4";
+    const apiUrl="https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+    const searchBox = document.getElementById("search");
+    const searchBtn = document.getElementById("search-btn");
+    const weatherIcon = document.getElementById("weather-icon");
+    async function checkweather(city)
+    {
+        const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
+        var data = await response.json();
+        console.log(data);
+        document.getElementById("city-name").innerHTML = data.name;
+        document.getElementById("temp").innerHTML = Math.round(data.main.temp) +"°C";
+        document.getElementById("humidity").innerHTML = data.main.humidity + "%";
+        document.getElementById("wind-speed").innerHTML = data.wind.speed + "km/h";
+
+        if(data.weather[0].main == "Clouds"){
+          weatherIcon.src ="images/clouds.png"
+        }
+        else if(data.weather[0].main == "Rain"){
+          weatherIcon.src ="images/rain.png"
+        }
+        else if(data.weather[0].main == "Mist"){
+          weatherIcon.src ="images/mist.png"
+        }
+        else if(data.weather[0].main == "Clear"){
+          weatherIcon.src ="images/clear.png"
+        }
+        else if(data.weather[0].main == "Drizzle"){
+          weatherIcon.src ="images/drizzle.png"
+        }
+    }
+ 
+searchBtn.addEventListener("click", () => {
+  checkweather(searchBox.value);
+});
+
+  </script>
+</body>
+</html>
